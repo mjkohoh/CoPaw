@@ -1,3 +1,6 @@
 FROM agentscope/copaw:latest
 
 RUN pip install --no-cache-dir uv
+
+# Override supervisord.conf.template to include venv in PATH (for uv in app process)
+COPY deploy/config/supervisord.conf.template /etc/supervisor/conf.d/supervisord.conf.template
