@@ -1,0 +1,3 @@
+FROM agentscope/copaw:latest
+
+RUN pip install --no-cache-dir uv
