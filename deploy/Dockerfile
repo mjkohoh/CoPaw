@@ -82,6 +82,9 @@ WORKDIR ${WORKSPACE_DIR}
 RUN python3 -m venv venv
 ENV PATH="/app/venv/bin:$PATH"
 
+# Install uv (fast Python package manager, includes uvx)
+RUN pip install --no-cache-dir uv
+
 COPY pyproject.toml setup.py README.md ./
 COPY src ./src
 # Inject console dist from build stage (repo does not commit dist).
